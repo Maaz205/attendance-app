@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <style>
+        
+        #show{
+            display: none;
+        }
+      h1{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+ body {
+        font-family: Arial, sans-serif;
+        background-color: navajowhite;
+        margin: 0;
+        padding: 0;
+    }
+
+    #h{
+        text-align: center;
+        color: #333;
+        background-color: #d4edda;
+    }
+
+    #log{
+        border-radius: 20px;
+        margin-top: 100px;
+        height: auto;
+        width: 15%;
+        margin-left: 650px;
+             display: flex;
+         align-items: center;
+          justify-content: center;
+            flex-direction: column;
+            background-color: wheat;
+    }
+    /* #log {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 80vh;
+    } */
+
+    /* #log input {
+        display: block;
+        width: 250px;
+        padding: 10px;
+        margin: 10px auto;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+    }
+
+    #log button {
+        display: block;
+        margin: 10px auto;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 5px;
+        background-color: #007bff;
+        color: white;
+        cursor: pointer;
+        font-size: 16px;
+        transition: background-color 0.3s;
+    } */
+
+    #log button:hover {
+        background-color: #0056b3;
+    }
+    
+    #show {
+        display: none;
+        max-width: 800px;
+        margin: 20px auto;
+        padding: 0 20px;
+    }
+
+    input[type=number] {
+        padding: 7px;
+        width: 80px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+    }
+
+    button {
+        padding: 8px 15px;
+        margin: 5px;
+        border-radius: 5px;
+        border: none;
+        cursor: pointer;
+        background-color: #17a2b8;
+        color: white;
+        font-size: 14px;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background-color: #138496;
+    }
+
+    
+    .student {
+        padding: 10px 15px;
+        margin: 8px 0;
+        border-radius: 8px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 15px;
+    }
+
+    .present {
+        background-color: #d4edda;
+        color: #155724;
+    }
+
+    .absent {
+        background-color: #f8d7da;
+        color: #721c24;
+    }
+
+    .btn-status {
+        padding: 5px 10px;
+        margin-left: 5px;
+        border-radius: 5px;
+        border: none;
+        font-size: 13px;
+        cursor: pointer;
+    }
+
+    .btn-present {
+        background-color: #28a745;
+        color: white;
+    }
+
+    .btn-present:hover {
+        background-color: #218838;
+    }
+
+    .btn-absent {
+        background-color: #dc3545;
+        color: white;
+    }
+
+    .btn-absent:hover {
+        background-color: #c82333;
+    }
+
+    
+    @media screen and (max-width: 600px) {
+        .student {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        button {
+            width: 90%;
+            margin: 5px 0;
+        }
+    }
+    </style>
+</head>
+<body>
+<h1 id="h">Attandance Application</h1>
+ <div id="log">
+     <h1>Login</h1>
+    <input type="email" placeholder="abc@gmail.com" id="mail"><br><br>
+    <input type="password" placeholder="12345" id="pass"><br><br>
+    <button onclick="login()">Login</button>
+</div>  
+<div id="show">
+<label>Search by Roll No (1-10): </label>
+<input type="number" id="rollSearch" min="1" max="10">
+<button onclick="searchStudent()">Search</button>
+
+<br><br>
+<button onclick="showAll()">All Students</button>
+<button onclick="showPresent()">All Present</button>
+<button onclick="showAbsent()">All Absent</button>
+
+<div id="result"></div>
+</div>
+
+<script>
+    var show = document.getElementById('show')
+    var log = document.getElementById('log')
+
+    function login() {
+        var mail = document.getElementById('mail').value;
+        var pass = document.getElementById('pass').value;
+
+        if (mail === '' || pass === '') {
+            alert('please fill');
+        } 
+        else if (mail === 'abc@gmail.com' && pass === '12345') {
+            alert('login done');
+            log.style.display = 'none'
+            show.style.display = 'block';
+        } 
+        else {
+            alert('invalid');
+        }
+    }
+
+const students = [
+    { name: "Ali", age: 15, class: "10th", rollNo: 1, status: "" },
+    { name: "Sara", age: 14, class: "9th", rollNo: 2, status: "" },
+    { name: "Hassan", age: 16, class: "11th", rollNo: 3, status: "" },
+    { name: "Ayesha", age: 15, class: "10th", rollNo: 4, status: "" },
+    { name: "Bilal", age: 14, class: "9th", rollNo: 5, status: "" },
+    { name: "Fatima", age: 17, class: "12th", rollNo: 6, status: "" },
+    { name: "Usman", age: 16, class: "11th", rollNo: 7, status: "" },
+    { name: "Zainab", age: 13, class: "8th", rollNo: 8, status: "" },
+    { name: "Hamza", age: 15, class: "10th", rollNo: 9, status: "" },
+    { name: "Mariam", age: 14, class: "9th", rollNo: 10, status: "" }
+];
+ function displayStudent(student) {
+      let buttons = "";
+
+    if (student.status === "") {
+        buttons = `
+            <button class="presentBtn" onclick="markPresent(${student.rollNo})">Present</button>
+            <button class="absentBtn" onclick="markAbsent(${student.rollNo})">Absent</button>
+        `;
+    } else {
+        buttons = `<b>Marked</b>`;
+    }
+        return `
+            <tr>
+                <td>${student.name}</td>
+                <td>${student.rollNo}</td>
+                <td>${student.age}</td>
+                <td>${student.class}</td>
+                <td>${student.status || "-"}</td>
+                  <td>${buttons}</td>
+              </tr>
+        `;
+    }
+
+    function table(rows) {
+        document.getElementById("result").innerHTML = `
+            <table border="1" cellpadding="10">
+                <tr>
+                    <th>Name</th>
+                    <th>Roll No</th>
+                    <th>Age</th>
+                    <th>Class</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+                ${rows}
+            </table>
+        `;
+    }
+
+    function searchStudent() {
+        let roll = document.getElementById("rollSearch").value;
+        let output = "";
+
+        for (let i = 0; i < students.length; i++) {
+            if (students[i].rollNo == roll) {
+                output = displayStudent(students[i]);
+                break;
+            }
+        }
+
+        if (output === "") {
+            document.getElementById("result").innerHTML = "Student Not Found!";
+        } else {
+            table(output);
+        }
+    }
+
+    function showAll() {
+        let output = "";
+
+        for (let i = 0; i < students.length; i++) {
+            output += displayStudent(students[i]);
+        }
+
+        table(output);
+    }
+
+    function showPresent() {
+        let output = "";
+
+        for (let i = 0; i < students.length; i++) {
+            if (students[i].status === "present") {
+                output += displayStudent(students[i]);
+            }
+        }
+
+        if (output === "") {
+            document.getElementById("result").innerHTML = "No Present Students!";
+        } else {
+            table(output);
+        }
+    }
+
+    function showAbsent() {
+        let output = "";
+
+        for (let i = 0; i < students.length; i++) {
+            if (students[i].status === "absent") {
+                output += displayStudent(students[i]);
+            }
+        }
+
+        if (output === "") {
+            document.getElementById("result").innerHTML = "No Absent Students!";
+        } else {
+            table(output);
+        }
+    }
+
+    function markPresent(roll) {
+        const student = students.find(s => s.rollNo == roll);
+        student.status = "present";
+        showAll();
+    }
+
+    function markAbsent(roll) {
+        const student = students.find(s => s.rollNo == roll);
+        student.status = "absent";
+        showAll();
+    }
+
+    showAll();
+</script>
+</body>
+</html>
+ 
